@@ -1,0 +1,9 @@
+{
+  "name": "customer-repurchase-intelligence-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Customer Repurchase Prediction dashboard using actual Online Retail experiment outputs",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.1.0" }
+}

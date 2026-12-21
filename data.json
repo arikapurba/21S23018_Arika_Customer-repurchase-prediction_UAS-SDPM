@@ -1,0 +1,16 @@
+{
+  "project": {
+    "title": "Customer Repurchase Intelligence Dashboard",
+    "subtitle": "Customer Repurchase Prediction Using Machine Learning and Deep Learning: An Applied Data Science Approach for Digital Retail Business Intelligence",
+    "dataset": "Online Retail",
+    "selectedModel": "Random Forest",
+    "selectionMetric": "Validation F1-Score",
+    "selectedThreshold": 0.37,
+    "segmentThresholds": { "highRetentionRiskMax": 0.35, "mediumRiskMax": 0.65 }
+  },
+  "simulation": {
+    "currency": "IDR",
+    "maxBudget": 1000000000000,
+    "maxCostPerCustomer": 1000000000
+  }
+}
