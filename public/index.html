@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243e">
+  <title>Customer Repurchase Intelligence Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CR</div>
+        <div><div class="brand-name">CUSTOMER<br>INTELLIGENCE</div><div class="brand-sub">UAS · SDPM</div></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Navigasi dashboard">
+        <a href="#dashboard" class="nav-link active" data-route="dashboard"><span class="nav-icon">▦</span><span>Business Overview</span></a>
+        <a href="#model-performance" class="nav-link" data-route="model-performance"><span class="nav-icon">⌁</span><span>Model Performance</span></a>
+        <a href="#customer-segmentation" class="nav-link" data-route="customer-segmentation"><span class="nav-icon">◉</span><span>Customer Segmentation</span></a>
+        <a href="#business-scenario" class="nav-link" data-route="business-scenario"><span class="nav-icon">◫</span><span>Business Scenario</span></a>
+        <a href="#recommendation" class="nav-link" data-route="recommendation"><span class="nav-icon">✧</span><span>Recommendation</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Offline-ready</strong><small>Local experiment outputs</small></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb">SDPM <span>/</span> <strong id="crumbTitle">Business Overview</strong></div>
+        <div class="topbar-right"><span class="source-pill"><i></i> ACTUAL OUTPUTS</span><span class="avatar">SD</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><div class="eyebrow">BUSINESS INTELLIGENCE / 01</div><h1>Business Overview</h1><p>Ringkasan perilaku pelanggan dan kondisi repurchase dari dataset Online Retail.</p></div><div class="heading-meta"><span class="meta-label">DATASET</span><strong>Online Retail</strong><small>Observation & prediction window</small></div></div>
+        <div id="overviewAlerts"></div>
+        <div class="kpi-grid" id="overviewKpis"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+        <div class="grid-two overview-charts">
+          <article class="panel"><div class="panel-head"><div><h2>Repurchase Distribution</h2><p>Status pembelian ulang pada cohort pemodelan</p></div><span class="panel-tag">COHORT</span></div><div id="repurchaseChart" class="chart-area"><div class="empty-state">Memuat data...</div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Monetary Distribution</h2><p>Ringkasan nilai transaksi pelanggan</p></div><span class="panel-tag">MONETARY</span></div><div id="monetaryChart" class="chart-area"><div class="empty-state">Menunggu file fitur pelanggan</div></div></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><h2>Customer Characteristics</h2><p>Rata-rata fitur perilaku pelanggan</p></div></div><div id="characteristics" class="character-list"><div class="empty-state">Data karakteristik belum tersedia.</div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Data Processing Snapshot</h2><p>Audit preprocessing dari hasil eksperimen</p></div><span class="panel-tag">PREPROCESSING</span></div><div id="auditTable" class="table-wrap"><div class="empty-state">Memuat audit...</div></div></article>
+        </div>
+        <div class="footnote">Catatan: jumlah baris transaksi valid mengacu pada baris transaksi yang lolos preprocessing, bukan jumlah invoice unik. Nilai Monetary total hanya ditampilkan jika tersedia pada file fitur.</div>
+      </section>
+
+      <section class="page" id="page-model-performance">
+        <div class="page-heading"><div><div class="eyebrow">MODEL EVALUATION / 02</div><h1>Model Performance</h1><p>Perbandingan model machine learning dan deep learning pada validation dan test set.</p></div><div class="heading-meta"><span class="meta-label">MODEL TERPILIH</span><strong id="bestModel">—</strong><small id="bestModelMeta">Berdasarkan F1 validation</small></div></div>
+        <div id="modelAlerts"></div>
+        <div class="toolbar"><div class="tabs" id="splitTabs"><button class="tab active" data-split="validation">Validation</button><button class="tab" data-split="test">Test</button></div><span class="toolbar-note">Threshold tabel: 0,50 · split ditampilkan terpisah</span></div>
+        <article class="panel"><div class="panel-head"><div><h2>Model Metrics Comparison</h2><p>Accuracy, Precision, Recall, F1-Score, ROC-AUC, dan PR-AUC</p></div><span class="panel-tag" id="metricSplitTag">VALIDATION</span></div><div class="table-wrap" id="metricsTable"><div class="empty-state">Memuat metrik model...</div></div></article>
+        <div class="grid-two model-charts">
+          <article class="panel"><div class="panel-head"><div><h2>Metric Comparison</h2><p>Perbandingan enam metrik berdasarkan split terpilih</p></div></div><div id="metricChart" class="chart-area"><div class="empty-state">Memuat grafik...</div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Selected Model · Tuned Threshold</h2><p>Evaluasi test pada threshold hasil pemilihan validation</p></div><span class="panel-tag">TUNED TEST</span></div><div id="tunedMetrics" class="tuned-grid"><div class="empty-state">Ringkasan tuned belum tersedia.</div></div></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><h2>Confusion Matrix</h2><p>Model final dan threshold terpilih</p></div></div><div id="confusionMatrix" class="chart-area"><div class="empty-state">Confusion matrix belum tersedia.</div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>ROC & Precision-Recall Curves</h2><p>Kurva dihitung dari probabilitas prediksi test aktual</p></div></div><div id="curves" class="chart-area"><div class="empty-state">File test predictions belum tersedia.</div></div></article>
+        </div>
+        <div class="footnote">Validation digunakan untuk pemilihan model dan threshold. Test digunakan untuk estimasi performa holdout. Kedua split tidak digabungkan.</div>
+      </section>
+
+      <section class="page" id="page-customer-segmentation">
+        <div class="page-heading"><div><div class="eyebrow">CUSTOMER INTELLIGENCE / 03</div><h1>Customer Segmentation</h1><p>Pengelompokan pelanggan berdasarkan probabilitas repurchase model terpilih.</p></div><div class="heading-meta"><span class="meta-label">SEGMENTATION BASIS</span><strong>Model Probability</strong><small>Test sample · anonymous view</small></div></div>
+        <div id="segmentAlerts"></div>
+        <div class="segment-cards" id="segmentCards"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+        <div class="grid-two">
+          <article class="panel"><div class="panel-head"><div><h2>Segment Distribution</h2><p>Jumlah pelanggan pada masing-masing kelompok</p></div></div><div id="segmentChart" class="chart-area"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Average Customer Profile</h2><p>Rata-rata karakteristik per segmen</p></div></div><div id="segmentCharacteristics" class="table-wrap"></div></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h2>Customer-Level Prediction</h2><p>Identitas dianonimkan; probabilitas berasal dari output prediksi aktual</p></div><span class="panel-tag" id="customerCountTag">—</span></div><div class="table-wrap" id="customerTable"></div></article>
+        <div class="footnote">Batas segmen: High Retention Risk ≤ 0,35; Medium Risk > 0,35 hingga 0,65; High Repeat Likelihood > 0,65. Actual repeat rate hanya deskripsi label pada test set, bukan dampak kampanye.</div>
+      </section>
+
+      <section class="page" id="page-business-scenario">
+        <div class="page-heading"><div><div class="eyebrow">DECISION SUPPORT / 04</div><h1>Business Scenario Simulation</h1><p>Simulasikan kapasitas kampanye berdasarkan probabilitas pelanggan dari model terpilih.</p></div><div class="heading-meta"><span class="meta-label">SIMULATION MODE</span><strong>Hypothetical</strong><small>Prediction-based estimate</small></div></div>
+        <div id="scenarioAlerts"></div>
+        <div class="scenario-layout">
+          <article class="panel scenario-form"><div class="panel-head"><div><h2>Campaign Parameters</h2><p>Tentukan batas anggaran dan kelompok sasaran</p></div><span class="panel-tag">INPUT</span></div>
+            <form id="scenarioForm" novalidate>
+              <label for="budgetInput">Anggaran kampanye <span>Rupiah (Rp)</span></label><div class="money-input"><b>Rp</b><input id="budgetInput" type="number" min="1" step="1000" placeholder="Masukkan anggaran" required></div>
+              <label for="costInput">Biaya kampanye per pelanggan <span>Rupiah (Rp)</span></label><div class="money-input"><b>Rp</b><input id="costInput" type="number" min="1" step="500" placeholder="Masukkan biaya per pelanggan" required></div>
+              <label for="segmentInput">Segmen pelanggan</label><select id="segmentInput"><option value="High Retention Risk">High Retention Risk</option><option value="Medium Risk">Medium Risk</option><option value="High Repeat Likelihood">High Repeat Likelihood</option></select>
+              <div class="form-hint">Jumlah pelanggan yang dipilih dibatasi oleh kapasitas anggaran dan jumlah pelanggan aktual pada segmen tersebut.</div>
+              <button class="primary-button" type="submit" id="simulateButton">Hitung Simulasi <span>→</span></button>
+            </form>
+          </article>
+          <article class="panel scenario-results"><div class="panel-head"><div><h2>Simulation Results</h2><p>Estimasi berdasarkan probabilitas repurchase individual</p></div><span class="panel-tag">OUTPUT</span></div><div id="scenarioResults"><div class="empty-state">Masukkan parameter lalu pilih Hitung Simulasi.</div></div></article>
+        </div>
+        <div class="notice"><strong>Important interpretation</strong><p>Simulasi ini bersifat hipotetis, bukan hasil kampanye aktual. Estimasi jumlah repurchase dihitung dengan menjumlahkan probabilitas pelanggan terpilih. Dashboard tidak mengestimasi ROI atau pendapatan karena biaya, margin, dan dampak kausal kampanye belum tersedia.</p></div>
+      </section>
+
+      <section class="page" id="page-recommendation">
+        <div class="page-heading"><div><div class="eyebrow">STRATEGIC ACTION / 05</div><h1>Business Recommendation</h1><p>Strategi pemasaran yang dapat diuji berdasarkan karakteristik dan probabilitas segmen pelanggan.</p></div><div class="heading-meta"><span class="meta-label">DECISION PRINCIPLE</span><strong>Evidence-led</strong><small>Test before scaling</small></div></div>
+        <div id="recommendationAlerts"></div>
+        <div class="recommendation-grid" id="recommendationCards"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+        <article class="panel measurement-panel"><div class="panel-head"><div><h2>Measurement Plan Before Scaling</h2><p>Rencana pengujian untuk mengukur efektivitas strategi</p></div><span class="panel-tag">GOVERNANCE</span></div><div id="measurementPlan" class="measurement-list"></div></article>
+        <div class="footnote">Rekomendasi adalah hipotesis tindakan berdasarkan hasil analisis, bukan klaim bahwa strategi telah terbukti meningkatkan repurchase.</div>
+      </section>
+
+      <footer class="footer"><span>Customer Repurchase Intelligence Dashboard</span><span>UAS · Sains Data dan Pembelajaran Mesin</span></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
