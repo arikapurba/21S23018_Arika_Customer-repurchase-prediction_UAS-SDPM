@@ -1,0 +1,7 @@
+rule,rows_before,rows_removed,rows_after,business_reason
+raw_input,541909,0,541909,Dataset mentah dipertahankan sebagai sumber asli.
+remove_cancellation_invoice,541909,9288,532621,Invoice pembatalan tidak dihitung sebagai pembelian valid.
+positive_quantity,532621,1336,531285,Quantity negatif/nol tidak merepresentasikan pembelian normal; retur dipisahkan.
+positive_unit_price,531285,1181,530104,Harga nol/negatif tidak digunakan dalam nilai pembelian normal.
+known_customer_id,530104,132220,397884,Identitas pelanggan diperlukan untuk agregasi perilaku pelanggan.
+remove_exact_duplicates,397884,5192,392692,Hanya duplikasi identik dihapus; invoice yang sama bukan alasan penghapusan.

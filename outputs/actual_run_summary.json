@@ -1,0 +1,32 @@
+{
+  "cohort": {
+    "totalCustomers": 1923,
+    "repeatCustomers": 1075,
+    "nonRepeatCustomers": 848,
+    "repeatRate": 0.5590,
+    "observationWindow": "2011-06-03 to 2011-08-31",
+    "predictionWindow": "2011-09-02 to 2011-10-31",
+    "snapshotDate": "2011-09-01"
+  },
+  "transactions": {
+    "rawRows": 541909,
+    "validRowsAfterPreprocessing": 392692,
+    "validInvoiceCount": null,
+    "monetaryTotal": null
+  },
+  "dataSplit": { "train": 1346, "validation": 288, "test": 289, "method": "Stratified customer-level holdout 70/15/15" },
+  "model_selection": {
+    "selected_model": "Random Forest",
+    "selection_metric": "Validation F1-Score",
+    "threshold": 0.37,
+    "test_metrics": {
+      "accuracy": 0.581,
+      "precision": 0.593,
+      "recall": 0.809,
+      "f1": 0.684,
+      "pr_auc": 0.773,
+      "roc_auc": 0.682
+    }
+  },
+  "provenance": "Disalin dari Laporan Hasil Aktual Coding UAS SDPM dan artefak eksperimen proyek; metrik tuned test dibulatkan sesuai angka pada laporan."
+}
